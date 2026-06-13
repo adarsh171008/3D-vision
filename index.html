@@ -1,1 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Techfest IIT Bombay 2026</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Orbitron',sans-serif;
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+section{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:40px;
+text-align:center;
+}
+
+.hero h1{
+font-size:4rem;
+background:linear-gradient(90deg,#00f7ff,#8f00ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+max-width:700px;
+margin-top:20px;
+font-size:1.2rem;
+color:#ccc;
+}
+
+.btn{
+margin-top:30px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#00f7ff,#8f00ff);
+color:white;
+font-size:1rem;
+cursor:pointer;
+box-shadow:0 0 25px #00f7ff;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+}
+
+.planets{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+width:100%;
+max-width:1200px;
+}
+
+.planet{
+height:250px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:1.3rem;
+font-weight:bold;
+animation:float 4s ease-in-out infinite;
+box-shadow:0 0 40px rgba(0,255,255,.4);
+cursor:pointer;
+}
+
+.p1{background:#00d4ff;}
+.p2{background:#7b2cff;}
+.p3{background:#ff2cc3;}
+.p4{background:#00ff95;}
+
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+}
+
+.stats{
+display:flex;
+gap:40px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.stat{
+padding:30px;
+border:1px solid rgba(255,255,255,.1);
+backdrop-filter:blur(10px);
+border-radius:20px;
+width:220px;
+}
+
+.stat h2{
+font-size:2rem;
+color:#00f7ff;
+}
+
+.countdown{
+font-size:3rem;
+margin-top:20px;
+color:#00f7ff;
+}
+
+footer{
+padding:40px;
+text-align:center;
+background:#000;
+}
+
+.glow{
+text-shadow:0 0 20px #00f7ff;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<section class="hero">
+<h1>TECHFEST IIT BOMBAY</h1>
+<p>
+India's Largest Science & Technology Festival.
+Experience the future through innovation, AI, robotics,
+gaming and entrepreneurship.
+</p>
+
+<a href="#events">
+<button class="btn">
+Explore Universe
+</button>
+</a>
+</section>
+
+<section id="events">
+
+<h1 class="glow" style="margin-bottom:50px;">
+Innovation Galaxy
+</h1>
+
+<div class="planets">
+
+<div class="planet p1">
+🤖 Robotics
+</div>
+
+<div class="planet p2">
+🧠 AI & ML
+</div>
+
+<div class="planet p3">
+🎮 Gaming
+</div>
+
+<div class="planet p4">
+🚀 Startups
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h1 class="glow">
+Tech Tunnel Statistics
+</h1>
+
+<div class="stats">
+
+<div class="stat">
+<h2>100K+</h2>
+<p>Participants</p>
+</div>
+
+<div class="stat">
+<h2>500+</h2>
+<p>Events</p>
+</div>
+
+<div class="stat">
+<h2>300+</h2>
+<p>Colleges</p>
+</div>
+
+<div class="stat">
+<h2>50+</h2>
+<p>Countries</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h1 class="glow">
+The Future Begins Soon
+</h1>
+
+<div class="countdown" id="countdown"></div>
+
+<button class="btn">
+Register Now
+</button>
+
+</section>
+
+<footer>
+Techfest IIT Bombay 2026 • Journey Through Innovation
+</footer>
+
+<script>
+
+// STARFIELD
+
+const canvas=document.getElementById('stars');
+const ctx=canvas.getContext('2d');
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const stars=[];
+
+for(let i=0;i<300;i++){
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="white";
+
+stars.forEach(s=>{
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fill();
+
+s.y+=0.4;
+
+if(s.y>canvas.height){
+s.y=0;
+s.x=Math.random()*canvas.width;
+}
+});
+
+requestAnimationFrame(animate);
+}
+
+animate();
+
+// COUNTDOWN
+
+const target=new Date("January 1, 2027 00:00:00").getTime();
+
+setInterval(()=>{
+
+const now=new Date().getTime();
+const diff=target-now;
+
+const days=Math.floor(diff/(1000*60*60*24));
+const hrs=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const mins=Math.floor((diff%(1000*60*60))/(1000*60));
+const secs=Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML=
+days+"d "+hrs+"h "+mins+"m "+secs+"s";
+
+},1000);
+
+</script>
+
+</body>
+</html>
